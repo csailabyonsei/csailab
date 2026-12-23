@@ -2795,10 +2795,10 @@ const PUBS = [
 ["AI-Based Early Warning of Thermal Runaway in Lithium-Ion Batteries: A Review of Data Sources, Model Architectures, and Prediction Objectives","Minseon Kim+, Junghyeon Kwon+, Woojin Shin, Jonghyuk Kim, and Kyoungmin Min*","Submitted"],
 ["Thermal Runaway in Lithium-Ion Batteries: A Cross-Format Database and Unified Analysis of Chemistry, Architecture, and Operating Conditions","Woojin Shin+, Jonghyuk Kim+, Minseon Kim, Junghyeon Kwon and Kyoungmin Min*","Submitted"],
 ["Designing High-Voltage Spinel LiNi₀.₅Mn₁.₅O₄ Cathodes via Dual-Doping and Multi-Criteria Screening","Junghyeon Kwon, Jungjae Hwang, Woojin Shin, Yerim Jung, Jonghyuk Kim, Sanghyeon Song, and Kyoungmin Min*","Submitted"],
-["Domain-Specialized Machine Learning Interatomic Potentials for Reliable Structural Relaxation in Battery Cathodes","Jungjae Hwang+, Minseon Kim+, Woojin Shin, Jonghyuk Kim, Seungpyo Kang, and Kyoungmin Min*","Submitted"],
 ["Engineered Multi-Phase Sulfide/Phosphide Heterostructures via MOF-Derived Ion Exchange for High-Performance Supercapacitor","Junghyun Joo+, Ling Kang+, Seungpyo Kang, Jongwoo Hong, Amar M. Patil, Arti A. Jadhav, Mingony Kim, Chanmin Lee, Hyun June Lee, Sushanta Kumar Das, Kyoungmin Min*, Kyung Yoon Chung* and Seong Chan Jun*","Submitted"]]],
 
 ["2026","",[
+["Domain-Specialized Machine Learning Interatomic Potentials for Atomistic Modeling in Battery Cathodes","Jungjae Hwang+, Minseon Kim+, Woojin Shin, Jonghyuk Kim, Seungpyo Kang, and Kyoungmin Min*","Journal of Energy Storage, Accepted"],
 ["Enhancing Energy Density and Structural Stability of Co-Free High-Ni Cathodes through Collective Dopant Interactions in Compositionally Complex Doping","Jaejung Park, Jinyoung Jeong, Minhyung Lee, Bumsoo Park, Kyoungmin Min*, and Seungchul Lee*","Chemical Engineering Journal, 551, 184966, 2027/01","10.1016/j.cej.2026.184966"],
 ["Balancing Zincophilicity and Stability in Zinc Metal Anodes via Heteroatom-Doped Porous Carbon Coatings","Sushanta K. Das, Su-Hwan Suk, Seung June Lee, Sanghyeon Song, Taehyeon Kim, Hye Gyu Cha, Chae-Eun Son, Myeong-Jun Song, JongWoo Hong, Muhaiminul Islam, Rajib Biswal, Kyoungmin Min*, Seong-Min Bak*, Seong Chan Jun*","Chemical Engineering Journal, 550, 184307, 2026/12","10.1016/j.cej.2026.184307"],
 ["Multi-component M-Site Doping Enhances Na-Ion Transport in Na₃Fe₂(PO₄)₃ NASICON Cathodes: A High-Throughput Computational Study","Woojin Shin, Jonghyuk Kim, Jungjae Hwang, Junghyeon Kwon, Woon-Hong Yeo, and Kyoungmin Min*","Energy Storage Materials, 93, 105651, 2026/12","10.1016/j.ensm.2026.105651"],
@@ -2949,7 +2949,7 @@ const PUBS = [
 const PEOPLE = [
 ["phd","강승표","Seungpyo Kang","Ph.D. program",["Multi-scale simulations", "Machine-learned interatomic potentials", "Semiconductor materials", "Energy materials"],"seungpyo0501@yonsei.ac.kr","","","https://scholar.google.com/citations?user=wnc4I8YAAAAJ&hl=en","https://www.linkedin.com/in/seungpyo-kang-732132401/"],
 ["phd","김주오","Juo Kim","Ph.D. program",["Solid electrolytes", "Quantum computing", "Na-ion cathodes", "Interface adhesion"],"rlawndh14@yonsei.ac.kr","","","https://scholar.google.com/citations?user=lDRVeIwAAAAJ&hl=en"],
-["phd","김민선","Minseon Kim","Ph.D. program",["Active learning", "Cathode discovery", "Thermal runaway", "Property prediction"],"2025323078@yonsei.ac.kr","https://minsunny.framer.website/","","https://scholar.google.com/citations?user=9xeO04gAAAAJ&hl=en"],
+["phd","김규리","Gyuri Kim","Ph.D. program",["Active learning", "Cathode discovery", "Thermal runaway", "Property prediction"],"2025323078@yonsei.ac.kr","https://minsunny.framer.website/","","https://scholar.google.com/citations?user=9xeO04gAAAAJ&hl=en"],
 ["phd","송준호","JunHo Song","Graduate researcher",["Metamaterials", "Zeolite mechanics", "Organometallic precursors", "Machine-learned potentials"],"songpark11@naver.com","https://jhsong-code.github.io/","","https://scholar.google.com/citations?user=9mfyLOkAAAAJ&hl=en"],
 ["phd","정예림","Yerim Jung","Integrated M.S.–Ph.D. program",["High-voltage spinel", "Dual-doped electrolytes", "Na-ion cathodes", "Dopant screening"],"emma12027@yonsei.ac.kr","",""],
 ["phd","김승배","Seungbae Kim","Integrated M.S.–Ph.D. program",["AI-driven methodologies", "Inorganic materials"],"kimsb05127@yonsei.ac.kr","",""],
@@ -3242,12 +3242,15 @@ render('all', '');
 /* ==================================================================
    ACHIEVEMENTS & TOPIC MODAL
    ================================================================== */
+/* Former names still listed as authors on earlier papers. */
+const NAME_ALIASES = { 'gyuri kim': ['minseon kim'] };
 function pubsFor(name) {
   const key = name.toLowerCase().replace(/\s+/g, ' ').trim();
+  const keys = [key].concat(NAME_ALIASES[key] || []);
   const out = [];
   PUBS.forEach(g => g[2].forEach(it => {
     const authors = it[1].toLowerCase().replace(/[+*]/g, '').replace(/\s+/g, ' ');
-    if (authors.includes(key)) out.push([g[0], it]);
+    if (keys.some(k => authors.includes(k))) out.push([g[0], it]);
   }));
   return out;
 }
@@ -3333,8 +3336,10 @@ function pubsForTopic(key) {
 (function renderMembers() {
   const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const initials = n => n.trim().split(/\s+/).map(p => p[0]).slice(0, 2).join('');
+  /* Photos kept under a former name's file. */
+  const PHOTO_FILES = { 'Gyuri Kim': 'minseon-kim' };
   const shot = m =>
-    '<div class="shot" data-initials="' + esc(initials(m[2])) + '"><img src="img/' + slug(m[2]) + '.png" alt="' + esc(m[2]) +
+    '<div class="shot" data-initials="' + esc(initials(m[2])) + '"><img src="img/' + (PHOTO_FILES[m[2]] || slug(m[2])) + '.png" alt="' + esc(m[2]) +
     '" loading="lazy" onerror="this.hidden=true;this.parentNode.classList.add(&quot;no-photo&quot;)"></div>';
 
   const extLinks = m => {
