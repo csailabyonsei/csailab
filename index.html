@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f8fc" id="browser-theme-color">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#04070F" id="browser-theme-color">
 <meta name="description" content="Computational Science & Artificial Intelligence Lab (CS-AI Lab) at Yonsei University, School of Mechanical Engineering. From first principles to foundation models.">
 <script>
-/* Apply saved theme preference before first paint; light is the default.
-   The key is new because the old one stored 'dark' on every visit, chosen or not. */
+/* Apply the visitor's own theme choice before first paint; dark is the default. */
 try {
-  document.documentElement.dataset.theme = localStorage.getItem('csai-theme-choice') === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = localStorage.getItem('csai-theme-choice') === 'light' ? 'light' : 'dark';
 } catch (e) {}
 /* Hold the 2D fallback back for a moment while the WebGL layer loads. */
 try { if (window.WebGL2RenderingContext) document.documentElement.classList.add('gl-wait'); } catch (e) {}
@@ -631,10 +630,10 @@ html[data-theme="light"] .btn-primary:hover { background: #0046b3; }
 
 /* WebGL layer: #pes3d renders the scenes, #pes stays on top for labels and input */
 #pes3d {
-  position: absolute; inset: 0; width: 100%; height: 100%;
+  position: absolute; left: 0; top: 0; width: 100%;   /* top and height are set by the WebGL layer */
   z-index: 0; pointer-events: none; display: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--frame-top) - 12%), #000 calc(var(--frame-top) + 3%), #000 calc(var(--frame-top) + var(--frame-h) + 10px), transparent calc(var(--frame-top) + var(--frame-h) + 90px));
-  mask-image: linear-gradient(to bottom, transparent calc(var(--frame-top) - 12%), #000 calc(var(--frame-top) + 3%), #000 calc(var(--frame-top) + var(--frame-h) + 10px), transparent calc(var(--frame-top) + var(--frame-h) + 90px));
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 84px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 84px), transparent);
   opacity: calc(1 - var(--hs, 0) * 0.75);
   transform: scale(calc(1 - var(--hs, 0) * 0.05));
   transform-origin: 50% 58%;
@@ -646,7 +645,7 @@ html[data-theme="light"] .btn-primary:hover { background: #0046b3; }
   -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }
 @media (max-width: 760px) { .scene-cap { min-height: 5.8em; } }
 .gl .cell-gl { display: block; }
-.gl .hero-stage-space { height: clamp(280px, 42vh, 480px); }
+.gl .hero-stage-space { height: clamp(270px, 40vh, 460px); }
 
 .science-frame {
   position: absolute;
@@ -2351,7 +2350,7 @@ footer .mailrow { margin-bottom: 8px; }
       <div class="kpi-card spot-box reveal">
         <span class="kpi-label">Research Collective</span>
         <div class="kpi-val" data-count="19" data-suffix="">19</div>
-        <div class="kpi-sub">PI, Ph.D., M.S. &amp; B.S. researchers · Stanford Top 2% PI</div>
+        <div class="kpi-sub">PI, Ph.D. &amp; M.S. researchers · Stanford Top 2% PI</div>
       </div>
     </div>
   </div>
@@ -2386,7 +2385,7 @@ footer .mailrow { margin-bottom: 8px; }
       <a class="spot-box reveal" href="#/team/pi">
         <div class="d-top"><span class="k">02 / Team</span><span class="d-arrow" aria-hidden="true">→</span></div>
         <div class="v">19 researchers</div>
-        <div class="d-desc">Led by Prof. Kyoungmin Min at Yonsei University with Ph.D., M.S., undergraduate researchers, and global alumni.</div>
+        <div class="d-desc">Led by Prof. Kyoungmin Min at Yonsei University with Ph.D. and M.S. researchers and global alumni.</div>
       </a>
       <a class="spot-box reveal" href="#/publications">
         <div class="d-top"><span class="k">03 / Publications</span><span class="d-arrow" aria-hidden="true">→</span></div>
@@ -2818,6 +2817,7 @@ let THEME = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
    ================================================================== */
 const PUBS = [
 ["Submitted","Under review",[
+["Effects of Resampling and Data Augmentation on Decision Threshold and Average Precision in Imbalanced Materials Classification","Jaehwi Park, Seungpyo Kang, Seungbae Kim, Yerim Jung, and Kyoungmin Min*","Submitted"],
 ["Transforming Detrimental Surface Li₂CO₃ into Ferroelectric LiNbO₃ for Dual-Interface Engineering in Room-Temperature Garnet-Based All-Solid-State Batteries","Ji-Hwan Kim, Juo Kim, Ji-Min Hong, Min-Jae Kim, Jong-Won Lim, Gang-In Lee, Jae-Sung Jang, Deok-Hye Park, Se-Jun Park, Se-Yeon Jang, Sang-Ok Kim*, Kyoungmin Min*, and Kyung-Won Park*","Submitted"],
 ["Hessian- and Property-Aware Learning of Analytic Bond-Order Potentials","JunHo Song and Kyoungmin Min*","Submitted","https://chemrxiv.org/doi/full/10.26434/chemrxiv.15011976/v1"],
 ["A Stopping Rule for Completing Computed Phase Diagrams with Generative Models","Seungbae Kim, Juo Kim, Jaehwi Park, Yerim Jung, and Kyoungmin Min*","Submitted","https://chemrxiv.org/doi/full/10.26434/chemrxiv.15012360/v1"],
@@ -2989,6 +2989,7 @@ const PEOPLE = [
 ["phd","송준호","JunHo Song","Graduate researcher",["Metamaterials", "Zeolite mechanics", "Organometallic precursors", "Machine-learned potentials"],"songpark11@naver.com","https://jhsong-code.github.io/","","https://scholar.google.com/citations?user=9mfyLOkAAAAJ&hl=en"],
 ["phd","정예림","Yerim Jung","Integrated M.S.–Ph.D. program",["High-voltage spinel", "Dual-doped electrolytes", "Na-ion cathodes", "Dopant screening"],"emma12027@yonsei.ac.kr","",""],
 ["phd","김승배","Seungbae Kim","Integrated M.S.–Ph.D. program",["AI-driven methodologies", "Inorganic materials"],"kimsb05127@yonsei.ac.kr","",""],
+["phd","박재휘","Jaehwi Park","Integrated M.S.–Ph.D. program (incoming)",["AI-driven materials discovery", "Quantum computing", "Energy materials"],"qkrwognl121@yonsei.ac.kr","",""],
 
 ["ms","고태서","Taeseo Ko","M.S. program",["2D materials", "Ionic conductivity", "Band gap prediction", "High-entropy cathodes"],"gts8638@yonsei.ac.kr","",""],
 ["ms","신우진","Woojin Shin","M.S. program",["Machine-learned potentials", "Cathode/electrolyte interfaces", "Thermal runaway", "Na-ion batteries"],"wjs0426@yonsei.ac.kr","https://woojinshin.quv.kr/","","https://scholar.google.com/citations?user=XShFD38AAAAJ&hl=en","https://www.linkedin.com/in/woojin-shin-382249421/"],
@@ -3001,8 +3002,6 @@ const PEOPLE = [
 ["ms","최송혁","Songhyeok Choi","M.S. program",["AI-driven additive manufacturing"],"thdgurmecha01@gmail.com","","Co-advised with Dr. Kyunghwan Jung and Dr. Inyong Moon (KITECH)"],
 ["ms","안정환","Jung Hwan Ahn","M.S. program",["AI-driven additive manufacturing"],"hdj32d@naver.com","","Co-advised with Dr. Byoung Soo Lee (KITECH)"],
 ["ms","노수연","Suyeon Ro","M.S. program",["AI-driven engineering design"],"07s129@kitech.re.kr","","Co-advised with Dr. Jongsu Kim and Dr. Jong-Sun Kim (KITECH)"],
-
-["ug","박재휘","Jaehwi Park","Undergraduate researcher",["AI-driven materials discovery", "Quantum computing", "Energy materials"],"qkrwognl121@yonsei.ac.kr","",""]
 ];
 
 const ALUMNI = [
@@ -3399,6 +3398,10 @@ function pubsForTopic(key) {
 
   [['phd','g-phd','c-phd'], ['ms','g-ms','c-ms'], ['ug','g-ug','c-ug']].forEach(([key, gid, cid]) => {
     const rows = PEOPLE.filter(m => m[0] === key);
+    if (!rows.length) {   /* no members in this group: drop its section and filter button */
+      document.querySelectorAll('[data-tsec="' + key + '"], [data-tf="' + key + '"]').forEach(el => el.remove());
+      return;
+    }
     document.getElementById(gid).innerHTML = rows.map(card).join('');
     document.getElementById(cid).textContent = rows.length + (rows.length > 1 ? ' researchers' : ' researcher');
   });
@@ -3620,7 +3623,7 @@ function pubsForTopic(key) {
   const btn = document.getElementById('theme'), label = document.getElementById('theme-label');
   let saved = null;
   try { saved = localStorage.getItem('csai-theme-choice'); } catch (e) {}
-  set(saved === 'dark' ? 'dark' : 'light');
+  set(saved === 'light' ? 'light' : 'dark');
 
   function set(mode) {
     THEME = mode;
@@ -4745,7 +4748,7 @@ function present(A, B, p) {
     mixM.uniforms.a.value = rtA.texture; mixM.uniforms.b.value = rtB.texture; mixM.uniforms.p.value = p; mixM.uniforms.asp.value = pw / ph;
     blit(mixM, rtM); src = rtM;
   }
-  const strength = isDark() ? 0.62 : 0;
+  const strength = isDark() ? 0.46 : 0;
   if (strength) {
     let t = src;
     for (let i = 0; i < MIPS; i++) {
@@ -4798,7 +4801,7 @@ class Inst {
   }
   end() { this.mesh.count = this.n; this.mesh.instanceMatrix.needsUpdate = this.mesh.instanceColor.needsUpdate = this.glow.needsUpdate = true; }
 }
-const balls = (s, n, d = 24, mat) => new Inst(s, new THREE.SphereGeometry(1, d, d * 0.7 | 0), n, mat);
+const balls = (s, n, d = 40, mat) => new Inst(s, new THREE.SphereGeometry(1, d, d * 0.7 | 0), n, mat);
 const rods = (s, n, mat) => new Inst(s, new THREE.CylinderGeometry(1, 1, 1, 10, 1, true), n, mat);
 
 /* camera-facing tapered ribbon */
@@ -4860,8 +4863,8 @@ class Stage {
     cam.setViewOffset(w, h, w / 2 - (r.x + r.w / 2), h / 2 - (r.y + r.h / 2), w, h);
     cam.updateMatrixWorld(); this.w = w; this.h = h; this.dist = d;
   }
-  px(x, y, z) { _a.set(x, y, z).project(this.cam); return [(_a.x + 1) * this.w / 2, (1 - _a.y) * this.h / 2]; }
-  ray(px, py) { const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(px / this.w * 2 - 1, 1 - py / this.h * 2), this.cam); return r.ray; }
+  px(x, y, z) { _a.set(x, y, z).project(this.cam); return [(_a.x + 1) * this.w / 2, (1 - _a.y) * this.h / 2 + (this.oy || 0)]; }
+  ray(px, py) { const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(px / this.w * 2 - 1, 1 - (py - (this.oy || 0)) / this.h * 2), this.cam); return r.ray; }
 }
 const label = (s, x, y, rgb, a, align = 'left', size = 10.5) => {
   ctx.font = '500 ' + size + 'px "JetBrains Mono", monospace'; ctx.textAlign = align; ctx.fillStyle = 'rgba(' + rgb + ',' + a + ')'; ctx.shadowColor = isDark() ? 'rgba(4,7,15,.95)' : 'rgba(246,248,252,.95)'; ctx.shadowBlur = 7; ctx.fillText(s, x, y); ctx.fillText(s, x, y); ctx.shadowBlur = 0; ctx.textAlign = 'left';
@@ -5046,7 +5049,7 @@ const MDG = new (class extends Stage {
     const sites = []; for (let j = 0; j < ny; j++) for (let i = 0; i < Lx; i++) sites.push([i + (j % 2) * 0.5 - Lx / 2 + 0.25, j * RY - this.Lz / 2 + RY / 2]);
     const rn = seeded(4242); sites.sort(() => rn() - 0.5);
     this.I = sites.slice(0, Math.round(sites.length * 0.6)).map(s => ({ x: s[0], z: s[1], vx: 0, vz: 0, fx: 0, fz: 0, tr: new Trail(this.scene, 40, 0.03) }));
-    this.at = balls(this.scene, this.M.length + this.O.length + this.I.length, 22); this.bo = rods(this.scene, 700); this.force();
+    this.at = balls(this.scene, this.M.length + this.O.length + this.I.length, 28); this.bo = rods(this.scene, 700); this.force();
     for (let i = 0; i < 300; i++) this.md();
   }
   wrapd(v, L) { return v - L * Math.round(v / L); }
@@ -5151,15 +5154,26 @@ const DIFFG = new (class extends Stage {
 
 /* ---------------- hero driver ---------------- */
 const HERO = [PESG, GNNG, MDG, DIFFG];
-let last = 0, q = 1, slow = 0, wall = 0;
-const dprNow = () => min(devicePixelRatio || 1, SMALL ? 1.5 : 1.75) * q;
+const FIT = 0.88;                                    /* subject size inside the stage */
+let last = 0, q = 1, slow = 16, wall = 0, good = 0, raises = 0;
+let sy = 0, sh = 0;                                  /* visible strip of the hero, CSS px */
+/* at least 2 device pixels per CSS px on desktop: ordinary monitors are supersampled */
+const dprNow = () => { const d = devicePixelRatio || 1, want = SMALL ? clamp(d, 1.5, 2) : clamp(d, 2, 2.5); return min(want, sqrt(9e6 / max(1, W * sh))) * q; };
 window.GL3 = {
   draw(ts, i, lt, nx, p) {
     const dt = clamp(ts - last, 0, 80); last = ts;
     const now = performance.now(), ft = now - wall; wall = now;
-    if (dt && ft < 250) { slow = slow * 0.95 + ft * 0.05; if (slow > 30 && q > 0.55) { q *= 0.82; slow = 16; } }  /* adaptive resolution */
-    resize(W, H, dprNow());
-    const run = (k, l) => { const s = HERO[k]; s.prep(); s.frame(V, W, H, mx * 0.5 + dragYaw, my * 0.25 + dragPitch); s.update(ts, dt, l); s.scene.updateMatrixWorld(); return s; };
+    /* adaptive resolution: lower it only when frames stay slow, and raise it again when there is room */
+    if (dt && ft < 120) {
+      slow = slow * 0.96 + ft * 0.04;
+      if (slow > (SMALL ? 50 : 27) && q > 0.6) { q *= 0.87; slow = 16; good = 0; }
+      else if (q < 1 && raises < 3 && slow < (SMALL ? 36 : 18) && ++good > 240) { q = min(1, q / 0.87); good = 0; raises++; }
+    }
+    const y0 = max(0, V.y - 110), y1 = min(H, V.y + V.h + 90);
+    if (y0 !== sy || y1 - y0 !== sh) { sy = y0; sh = y1 - y0; canvas.style.top = sy + 'px'; canvas.style.height = sh + 'px'; }
+    const box = { x: V.x + V.w * (1 - FIT) / 2, y: V.y - sy + V.h * (1 - FIT) / 2, w: V.w * FIT, h: V.h * FIT };
+    resize(W, sh, dprNow());
+    const run = (k, l) => { const s = HERO[k]; s.prep(); s.oy = sy; s.frame(box, W, sh, mx * 0.5 + dragYaw, my * 0.25 + dragPitch); s.update(ts, dt, l); s.scene.updateMatrixWorld(); return s; };
     const A = run(i, lt), sa = live.a, sb = live.b, B = p > 0 ? run(nx, lt - (SCENE_LEN - FADE)) : null;
     if (B && p < 0.5) { live.a = sa; live.b = sb; }
     present(A, B, p);
@@ -5230,7 +5244,7 @@ const page = document.getElementById('p-research');
 let figT = 3, figLast = 0, figRaf = 0, figTheme = '';
 function drawCell(c) {
   const w = c.cv.clientWidth, h = c.cv.clientHeight; if (!w || !h) return;
-  const dpr = min(devicePixelRatio || 1, 2); resize(w, h, dpr);
+  const dpr = clamp(devicePixelRatio || 1, 2, 3); resize(w, h, dpr);
   if (c.cv.width !== pw || c.cv.height !== ph) { c.cv.width = pw; c.cv.height = ph; }
   const s = c.st || (c.st = FIG[c.i]()); s.prep(); s.update(figT); s.frame({ x: 0, y: 0, w, h }, w, h, mx * 0.5, my * 0.2); s.scene.updateMatrixWorld();
   present(s, null, 0); c.c2.clearRect(0, 0, pw, ph); c.c2.drawImage(canvas, 0, 0);
